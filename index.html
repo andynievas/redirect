@@ -5,24 +5,30 @@
   <title>Redireccionando</title>
 </head>
 <body>
-  <p>Redireccionando...</p>
+  <p id="msg" >Redireccionando...</p>
 
   <script>
     const destino = new URLSearchParams(window.location.search).get("to");
-    const hostsPermitidos = ["miservidor"];
+    console.log(destino)
+    // const hostsPermitidos = ["miservidor"];
 
     if (destino) {
+      const msg = document.getElementById("msg")
+      
       try {
         const url = new URL(destino);
 
         if (
-          ["http:", "https:"].includes(url.protocol) &&
-          hostsPermitidos.includes(url.hostname)
+          ["http:", "https:"].includes(url.protocol) // && hostsPermitidos.includes(url.hostname)
         ) {
-          window.location.replace(url.href);
+          msg.innerText = "Redireccionando a " + url.href
+          setTimeout(()=>{
+            window.location.replace(url.href);
+          }, 3000)
         }
       } catch {
         // El parámetro "to" no contiene una URL válida.
+        // msg.innerText = "No se pudo redireccionar a " + destino
       }
     }
   </script>
