@@ -18,6 +18,9 @@
       try {
         const url = new URL(destino);
 
+        console.log("url")
+        console.log(url)
+
         if (
           ["http:", "https:"].includes(url.protocol) // && hostsPermitidos.includes(url.hostname)
         ) {
@@ -26,9 +29,12 @@
             window.location.replace(url.href);
           }, 3000)
         }
-      } catch {
+        console.log("url")
+        console.log(url)
+      } catch (e) {
         // El parámetro "to" no contiene una URL válida.
-        // msg.innerText = "No se pudo redireccionar a " + destino
+        console.log(e)
+        msg.innerText = "No se pudo redireccionar a " + destino
       }
     }
   </script>
