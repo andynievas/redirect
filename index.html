@@ -15,31 +15,20 @@
     if (destino) {
       const msg = document.getElementById("msg")
 
-      try {
-        const url = new URL(encodeURIComponent(destino));
-        console.log("url")
-        console.log(url)
-
-        if (
-          ["http:", "https:"].includes(url.protocol) // && hostsPermitidos.includes(url.hostname)
-        ) {
-          msg.innerText = "Redireccionando a " + url.href
-          setTimeout(()=>{
-            window.location.replace(url.href);
-          }, 3000)
-        }
-        console.log("url")
-        console.log(url)
-      } catch (e) {
-        // El parámetro "to" no contiene una URL válida.
-        console.log(e)
-        msg.innerText = "No se pudo redireccionar a " + destino
+      if (
+        destino.includes("http:") || destino.includes("https:")
+        // && hostsPermitidos.includes(url.hostname)
+      ) {
+        msg.innerText = "Redireccionando a " + destino
+        setTimeout(()=>{
+          window.location.replace(destino);
+        }, 100)
       }
 
-      msg.innerText = "Sin validación, Redireccionando a " + destino
+      /* msg.innerText = "Sin validación, Redireccionando a " + destino
       setTimeout(()=>{
         window.location.replace(destino);
-      }, 3000)
+      }, 3000) */
     }
   </script>
 </body>
