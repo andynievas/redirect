@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Redireccionando</title>
+</head>
+<body>
+  <p>Redireccionando...</p>
+
+  <script>
+    const destino = new URLSearchParams(window.location.search).get("to");
+    const hostsPermitidos = ["miservidor"];
+
+    if (destino) {
+      try {
+        const url = new URL(destino);
+
+        if (
+          ["http:", "https:"].includes(url.protocol) &&
+          hostsPermitidos.includes(url.hostname)
+        ) {
+          window.location.replace(url.href);
+        }
+      } catch {
+        // El parámetro "to" no contiene una URL válida.
+      }
+    }
+  </script>
+</body>
+</html>
