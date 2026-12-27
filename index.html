@@ -14,10 +14,9 @@
 
     if (destino) {
       const msg = document.getElementById("msg")
-      
-      try {
-        const url = new URL(destino);
 
+      try {
+        const url = new URL(encodeURIComponent(destino));
         console.log("url")
         console.log(url)
 
@@ -36,6 +35,11 @@
         console.log(e)
         msg.innerText = "No se pudo redireccionar a " + destino
       }
+
+      msg.innerText = "Sin validación, Redireccionando a " + destino
+      setTimeout(()=>{
+        window.location.replace(destino);
+      }, 3000)
     }
   </script>
 </body>
